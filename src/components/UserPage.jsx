@@ -13,6 +13,7 @@ import {
 function UserPage() {
   const [users, setUsers] = useState(usersData);
   const [openMenu, setOpenMenu] = useState(null);
+  const [search, setSearch] = useState("");
 
   const toggleStatus = (id) => {
     setUsers(
@@ -35,6 +36,7 @@ function UserPage() {
   };
 
   const selectedUsers = users.filter((u) => u.checked);
+  
 
   return (
     <div className="container">
@@ -65,7 +67,10 @@ function UserPage() {
 
             <div className="search-box">
               <FaSearch />
-              <input placeholder="Search" />
+              <input type="text"
+                placeholder="Search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)} />
             </div>
 
             <button className="sort-btn">
@@ -143,26 +148,26 @@ function UserPage() {
 
                   <div className="menu-container">
 
-  <FaEllipsisH
-    className="dots"
-    onClick={() =>
-      setOpenMenu(openMenu === user.id ? null : user.id)
-    }
-  />
+                    <FaEllipsisH
+                      className="dots"
+                      onClick={() =>
+                        setOpenMenu(openMenu === user.id ? null : user.id)
+                      }
+                    />
 
-  {openMenu === user.id && (
-    <div className="dropdown-menu">
+                    {openMenu === user.id && (
+                      <div className="dropdown-menu">
 
-      <div className="menu-item">View</div>
+                        <div className="menu-item">View</div>
 
-      <div className="menu-item">Edit</div>
+                        <div className="menu-item">Edit</div>
 
-      <div className="menu-item">Delete</div>
+                        <div className="menu-item">Delete</div>
 
-    </div>
-  )}
+                      </div>
+                    )}
 
-</div>
+                  </div>
 
                 </td>
 
